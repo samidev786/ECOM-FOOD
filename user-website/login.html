@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | Savoria Restaurant</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css">
+</head>
+<body>
+
+    <!-- ============================================
+         NAVBAR
+         ============================================ -->
+  
+
+    <!-- ============================================
+         AUTH SECTION
+         ============================================ -->
+    <section class="auth-section">
+        <div class="container-fluid">
+            <div class="row min-vh-100">
+                <!-- Left Side - Branding -->
+                <div class="col-lg-6 d-flex align-items-center">
+                    <div class="auth-left">
+                        <h1>Welcome Back to <span>Savoria</span></h1>
+                        <p>Login to access your account, track orders, and enjoy exclusive member benefits.</p>
+                        <ul class="auth-features">
+                            <li>Quick & easy ordering</li>
+                            <li>Track your deliveries in real-time</li>
+                            <li>Exclusive member discounts</li>
+                            <li>Save favorite dishes</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <!-- Right Side - Login Form -->
+                <div class="my-5 col-lg-6 d-flex align-items-center justify-content-center">
+                    <div class="auth-card">
+                        <h2>Sign In</h2>
+                        <p class="subtitle">Enter your credentials to access your account</p>
+                        
+                        <form action="#" method="POST" onsubmit="signIn(event)">
+                            <div class="form-group">
+                                <label for="email">Email Address</label>
+                                <input type="email" id="email" name="email" placeholder="Enter your email" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="password">Password</label>
+                                <input type="password" id="password" name="password" placeholder="Enter your password" required>
+                            </div>
+                            
+                            <button type="submit" class="btn btn-primary-custom auth-submit">
+                                <i class="bi bi-box-arrow-in-right me-2"></i>Sign In
+                            </button>
+                        </form>
+                         <button type="button" onclick="loginWithGoogle()" class="btn btn-primary-custom auth-submit mt-3">
+                                <i class="bi bi-person-plus me-2"></i>Login with Google
+                            </button>
+                        <div class="auth-divider">
+                            <span>OR</span>
+                        </div>
+                        
+                        <p class="auth-link">
+                            Don't have an account? <a href="index.html">Create Account</a>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+   <script src="https://www.gstatic.com/firebasejs/12.7.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/12.7.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/12.7.0/firebase-database-compat.js"></script>
+<script>
+     const firebaseConfig = {
+        apiKey: "AIzaSyDItJTLJMkxhaKQQpcNx_HXVSM49FUAgdQ",
+    authDomain: "admin-dashboard-7334d.firebaseapp.com",
+    projectId: "admin-dashboard-7334d",
+    storageBucket: "admin-dashboard-7334d.firebasestorage.app",
+    messagingSenderId: "76313327402",
+    appId: "1:76313327402:web:8e1a1c86bfca47e771d053"
+      };
+
+      firebase.initializeApp(firebaseConfig);
+</script>
+    <!-- Bootstrap JS -->
+     <script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+<script src="./emailJsConfig.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/toastify-js"></script>
+    <script src="./login.js"></script>
+</body>
+</html>

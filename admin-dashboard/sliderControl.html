@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - AdminPro</title>
+    <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+</head>
+<style>
+    .stats-container{
+   display: flex;
+   align-items: center;
+   /* justify-content: center; */
+   flex-wrap: wrap;
+   gap: 1rem;
+    }
+    .stat-card img,.stat-card i{
+    width: 100% !important;
+    }
+    .stat-card{
+        width: 184px;
+        /* height: 162px; */
+        display: flex;
+        flex-direction: column;
+        text-align: center;
+        /* align-items: space-between; */
+        justify-content: center;
+        /* gap:0.5rem; */
+        transition: 0.5s ease;
+    }
+    .stat-card:hover{
+        transform: translateY(-10px);
+    }
+    .stat-card img{
+        height: 135px;
+    }
+</style>
+<body>
+    <div class="dashboard-layout">
+        <div id="sidebar-container"></div>
+        <div class="main-content">
+            <div class="header">
+                <h1 class="page-title">Carousel Images</h1>
+                <div class="user-profile">
+                    <span class="text-white fw-bold btn bg-primary" onclick="clickInput()">Add +</span>
+                </div>
+            </div>
+            <div id="h1"></div>
+
+            <div class="stats-container">
+            </div>
+        </div>
+    </div>
+     <script src="https://www.gstatic.com/firebasejs/12.7.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/12.7.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/12.7.0/firebase-database-compat.js"></script>
+<script>
+     const firebaseConfig = {
+        apiKey: "AIzaSyDItJTLJMkxhaKQQpcNx_HXVSM49FUAgdQ",
+    authDomain: "admin-dashboard-7334d.firebaseapp.com",
+    projectId: "admin-dashboard-7334d",
+    storageBucket: "admin-dashboard-7334d.firebasestorage.app",
+    messagingSenderId: "76313327402",
+    appId: "1:76313327402:web:8e1a1c86bfca47e771d053"
+      };
+
+      firebase.initializeApp(firebaseConfig);
+</script>
+<script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+<script src="./emailJsConfig.js"></script>
+<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/toastify-js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+    <script src="script.js"></script>
+    <script src="sliderControl.js"></script>
+    <script>
+document.getElementById("sidebar-container").innerHTML = getSidebar()
+    </script>
+</body>
+</html>

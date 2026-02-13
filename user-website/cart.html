@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Details | Savoria Restaurant</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css">
+</head>
+<body>
+
+    <!-- ============================================
+         NAVBAR
+         ============================================ -->
+    <nav class="navbar navbar-expand-lg navbar-custom">
+        <div class="container">
+            <a class="navbar-brand" href="home.html">
+                <i class="bi bi-cup-hot-fill text-primary-custom"></i> Sav<span>oria</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+                <ul class="navbar-nav align-items-center">
+                    <li class="nav-item">
+                        <a class="nav-link" href="home.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="products.html">Products</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="cart.html">
+                            <i class="bi bi-cart3"></i> Cart
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="orders.html">Orders</a>
+                    </li>
+<li class="nav-item">
+                        <a class="nav-link" href="chat.html">Chats</a>
+                    </li>
+
+                    
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ============================================
+         PAGE HEADER
+         ============================================ -->
+    <header class="page-header">
+        <div class="container">
+            <h1>Add to Cart Items</h1>
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="home.html">Home</a></li>
+                    <li class="breadcrumb-item"><a href="cart.html">cart</a></li>
+                </ol>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ============================================
+         ORDER DETAILS SECTION
+         ============================================ -->
+                    <div class="order-items-list container mt-5 mb-5">
+                        <h3 id="orderHeading">Order Items</h3> 
+                        <!-- Item 4 -->
+                        <div class="item-container">
+                        </div>
+                       <div class="order-btn-and-total">
+                         <div class="d-flex" style="justify-content: space-between;">
+                            <span>Total</span>
+                            <span>$<span id="total">0</span></span>
+                        </div>
+                        <button style="background-color: #c9a227;" class="btn w-100 fs-4  text-white mt-3"  data-bs-toggle="modal" data-bs-target="#exampleModal">Place Order</button>
+                       </div>
+                    </div>
+            
+            
+     <!-- ============================================
+         FOOTER
+         ============================================ -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <!-- Brand Column -->
+                <div class="col-lg-4 col-md-6 mb-4 mb-lg-0">
+                    <div class="footer-brand">
+                        <h3><i class="bi bi-cup-hot-fill text-primary-custom"></i> Sav<span>oria</span></h3>
+                        <p>Experience culinary excellence with every bite. We bring passion, quality, and innovation to your dining table.</p>
+                        <div class="footer-social">
+                            <a href="#"><i class="bi bi-facebook"></i></a>
+                            <a href="#"><i class="bi bi-instagram"></i></a>
+                            <a href="#"><i class="bi bi-twitter-x"></i></a>
+                            <a href="#"><i class="bi bi-youtube"></i></a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Quick Links -->
+                <div class="col-lg-2 col-md-6 mb-4 mb-lg-0 footer-links-col">
+                    <h4 class="footer-title">Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="home.html">Home</a></li>
+                        <li><a href="products.html">Menu</a></li>
+                        <li><a href="cart.html">Cart</a></li>
+                        <li><a href="orders.html">My Orders</a></li>
+                        <li><a href="login.html">Login</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Menu Categories -->
+                <div class="col-lg-2 col-md-6 mb-4 mb-lg-0 footer-links-col">
+                    <h4 class="footer-title">Categories</h4>
+                    <ul class="footer-links">
+                        <li><a href="products.html">Appetizers</a></li>
+                        <li><a href="products.html">Main Course</a></li>
+                        <li><a href="products.html">Desserts</a></li>
+                        <li><a href="products.html">Beverages</a></li>
+                        <li><a href="products.html">Specials</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Contact Info -->
+                <div class="col-lg-4 col-md-6">
+                    <h4 class="footer-title">Contact Us</h4>
+                    <ul class="footer-contact list-unstyled">
+                        <li>
+                            <div class="footer-contact-icon">
+                                <i class="bi bi-geo-alt"></i>
+                            </div>
+                            <span>123 Gourmet Street, Culinary District, New York, NY 10001</span>
+                        </li>
+                        <li>
+                            <div class="footer-contact-icon">
+                                <i class="bi bi-telephone"></i>
+                            </div>
+                            <span>+1 (555) 123-4567</span>
+                        </li>
+                        <li>
+                            <div class="footer-contact-icon">
+                                <i class="bi bi-envelope"></i>
+                            </div>
+                            <span>info@savoria.com</span>
+                        </li>
+                        <li>
+                            <div class="footer-contact-icon">
+                                <i class="bi bi-clock"></i>
+                            </div>
+                            <span>Mon - Sun: 10:00 AM - 11:00 PM</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- Footer Bottom -->
+            <div class="footer-bottom">
+                <p>&copy; 2024 Savoria Restaurant. All Rights Reserved. | Designed with <i class="bi bi-heart-fill text-primary-custom"></i></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal -->
+<div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h1 class="modal-title fs-5" id="exampleModalLabel">Enter Address to deliver order</h1>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+<form action="" onsubmit="sendOrder(event)">
+      <input minlength="8" type="text" name="address" id="address" class="w-100 p-1" placeholder="enter address to get order" required>
+<button type="submit" class="btn btn-warning mt-3">Place Order</button>
+</form>
+    </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" id="closeBtn">Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+   <script src="https://www.gstatic.com/firebasejs/12.7.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/12.7.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/12.7.0/firebase-database-compat.js"></script>
+<script>
+     const firebaseConfig = {
+        apiKey: "AIzaSyDItJTLJMkxhaKQQpcNx_HXVSM49FUAgdQ",
+    authDomain: "admin-dashboard-7334d.firebaseapp.com",
+    projectId: "admin-dashboard-7334d",
+    storageBucket: "admin-dashboard-7334d.firebasestorage.app",
+    messagingSenderId: "76313327402",
+    appId: "1:76313327402:web:8e1a1c86bfca47e771d053"
+      };
+
+      firebase.initializeApp(firebaseConfig);
+</script>
+    <!-- Bootstrap JS -->
+     <script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+<script src="./emailJsConfig.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/toastify-js"></script>
+    <script src="./cart.js"></script>
+</body>
+</html>

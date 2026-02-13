@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Orders - AdminPro</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+</head>
+<style>
+    table{
+        width: 100% !important;
+        /* background-color: red !important; */
+    }
+    #exampleModal2 td{
+        /* text-align: center !important; */
+        border-bottom: 1px solid rgb(89, 89, 89);
+        color: rgb(187, 187, 187);
+        background:#0f172a;
+        padding: 0.7rem !important;
+    }
+    #bill-table{
+       max-height: 50px !important; /* Set your desired maximum height */
+  overflow-y: auto !important;  /* Enable vertical scroll only when content overflows */
+  overflow-x: hidden !important; /* Hide horizontal scroll */
+    }
+</style>
+<body>
+    <div class="dashboard-layout">
+        <div id="sidebar-container"></div>
+        <div class="main-content">
+            <div class="header">
+                <h1 class="page-title">Orders</h1>
+                <!-- <button class="btn btn-sm" data-bs-toggle="modal" data-bs-target="#exampleModal" style="color: #fff !important;">+ Add Order</button> -->
+            </div>
+
+            <div class="table-container">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Order ID</th>
+                            <th>Customer</th>
+                            <th>Total</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="table-body">
+                        <!-- Data here -->
+                         
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal -->
+    <div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+     <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modal-title">Add Product</h2>
+                <button class="close-modal" >&times;</button>
+            </div>
+            <form id="modal-form">
+                <input type="hidden" id="edit-id">
+                <div class="form-group">
+                    <label class="form-label">Product Name</label>
+                    <input type="text" class="form-input" id="cat-name" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Product Count (Demo)</label>
+                    <input type="number" class="form-input" id="cat-count" required value="0">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Product Price</label>
+                    <input type="number" class="form-input" id="cat-count" required value="0">
+                </div>
+                <button type="submit" class="btn">Save</button>
+            </form>
+        </div>
+  </div>
+</div>
+
+ <div class="modal fade" id="exampleModal2" tabindex="-1" aria-labelledby="exampleModalLabel2" aria-hidden="true">
+  <div class="modal-dialog">
+     <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modal-title" class="text-white">Order Details</h3>
+                <button class="close-modal"data-bs-dismiss="modal" >&times;</button>
+            </div>
+            <form id="modal-form" >
+                <input type="hidden" id="edit-id">
+                <div class="form-group">
+                    <label class="form-label">Customer</label>
+                    <input type="text" readonly class="form-input" id="customer-name" >
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Address</label>
+                    <input type="text" readonly class="form-input" id="address">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Bill</label>
+                   <table id="bill-table">
+                    <thead>
+                        <tr >
+                        <td style="border-top-left-radius: 0.8rem;">Name</td>
+                        <td>Price</td>
+                        <td style="border-top-right-radius: 0.8rem;">Quantity</td>
+                    </tr>
+                    </thead>
+                    <tbody id="modalTbody">
+                    </tbody>
+                    <tfoot>
+                        <td >Total</td>
+                        <td id='total'>2100</td>
+                        <td></td>
+                    </tfoot>
+                   </table>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Status</label>
+                    <select name="" id="statusSelect" class="form-input" >
+                 <option value="pending">Pending</option>
+                 <option value="accepted">Accepted</option>
+                 <option value="rejected">Rejected</option>
+                 <option value="on_the_way">On the Way</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn bg-primary w-100 p-2" id="saveBtn" onclick="updateStatus(event)">Save</button>
+            </form>
+        </div>
+  </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+    <script src="script.js"></script>
+    <script>
+        document.querySelector("#sidebar-container").innerHTML = getSidebar()
+    </script>
+    <script src="https://www.gstatic.com/firebasejs/12.7.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/12.7.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/12.7.0/firebase-database-compat.js"></script>
+<script>
+     const firebaseConfig = {
+        apiKey: "AIzaSyDItJTLJMkxhaKQQpcNx_HXVSM49FUAgdQ",
+    authDomain: "admin-dashboard-7334d.firebaseapp.com",
+    projectId: "admin-dashboard-7334d",
+    storageBucket: "admin-dashboard-7334d.firebasestorage.app",
+    messagingSenderId: "76313327402",
+    appId: "1:76313327402:web:8e1a1c86bfca47e771d053"
+      };
+
+      firebase.initializeApp(firebaseConfig);
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+<script src="./emailJsConfig.js"></script>
+<script src="./orders.js"></script>
+</body>
+</html>

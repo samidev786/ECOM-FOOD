@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up | Savoria Restaurant</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css">
+</head>
+<style>
+    .welcome{
+position: fixed;
+left: 0;
+    }
+    @media (min-width:993px){
+        .signup{
+        margin-left: 50%;
+    }
+    }
+    @media (max-width:993px){
+     .welcome{
+position: relative;
+    }
+    }
+</style>
+<body>
+
+    <!-- ============================================
+         NAVBAR
+         ============================================ -->
+   
+
+    <!-- ============================================
+         AUTH SECTION
+         ============================================ -->
+    <section class="auth-section">
+        <div class="container-fluid">
+            <div class="row min-vh-100">
+                <!-- Left Side - Branding -->
+                <div class="col-lg-6 d-flex welcome mt-5">
+                    <div class="auth-left">
+                        <h1>Join the <span>Savoria</span> Family</h1>
+                        <p>Create an account to unlock exclusive benefits and a personalized dining experience.</p>
+                        <ul class="auth-features">
+                            <li>Earn loyalty points on every order</li>
+                            <li>Get personalized recommendations</li>
+                            <li>First order discount - 20% OFF</li>
+                            <li>Priority delivery & support</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <!-- Right Side - Signup Form -->
+                <div class="my-5 signup col-lg-6 d-flex align-items-center justify-content-center">
+                    <div class="auth-card">
+                        <h2>Create Account</h2>
+                        <p class="subtitle">Fill in your details to get started</p>
+                        
+                        <form action="#" method="POST" onsubmit="createAccount(event)">
+                            <div class="form-group">
+                                <label for="name">Full Name</label>
+                                <input type="text" id="name" name="name" placeholder="Enter your full name" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="email">Email Address</label>
+                                <input type="email" id="email" name="email" placeholder="Enter your email" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="password">Password</label>
+                                <input type="password" id="password" name="password" placeholder="Create a password" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="number">Phone</label>
+                                <input type="number" id="number" name="number" placeholder="Enter your number" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="DOB">Date of Birth</label>
+                                <input type="date" id="DOB" name="DOB" placeholder="Confirm your password" required>
+                            </div>
+                             <div class="form-group">
+                                <label for="image">Upload Image</label>
+                                <input type="file" id="image" name="image" required>
+                            </div>    
+                            <button type="submit" class="btn btn-primary-custom auth-submit">
+                                <i class="bi bi-person-plus me-2"></i>Create Account
+                            </button>
+                        </form>
+                         <button type="button" onclick="loginWithGoogle()" class="btn btn-primary-custom auth-submit mt-3">
+                                <i class="bi bi-person-plus me-2"></i>Login with Google
+                            </button>
+                        <div class="auth-divider">
+                            <span>OR</span>
+                        </div>
+                        
+                        <p class="auth-link">
+                            Already have an account? <a href="login.html">Sign In</a>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+   <script src="https://www.gstatic.com/firebasejs/12.7.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/12.7.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/12.7.0/firebase-database-compat.js"></script>
+<script>
+     const firebaseConfig = {
+        apiKey: "AIzaSyDItJTLJMkxhaKQQpcNx_HXVSM49FUAgdQ",
+    authDomain: "admin-dashboard-7334d.firebaseapp.com",
+    projectId: "admin-dashboard-7334d",
+    storageBucket: "admin-dashboard-7334d.firebasestorage.app",
+    messagingSenderId: "76313327402",
+    appId: "1:76313327402:web:8e1a1c86bfca47e771d053"
+      };
+      firebase.initializeApp(firebaseConfig);
+</script>
+    <!-- Bootstrap JS -->
+     <script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+<script src="./emailJsConfig.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/toastify-js"></script>
+    <script src="./app.js"></script>
+</body>
+</html>
+
